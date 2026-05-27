@@ -1,0 +1,22 @@
+<!-- 历史记录页 -->
+<view class="container">
+  <scroll-view class="list" scroll-y wx:if="{{sessions.length > 0}}">
+    <!-- 点击可跳转到智能问答页查看完整对话，:active有按压反馈 -->
+    <view class="session-item" wx:for="{{sessions}}" wx:key="session_id"
+          data-sid="{{item.session_id}}" bindtap="loadSession">
+      <!-- 提问（摘要，前20字） -->
+      <view class="si-query">{{item.querySummary || '(无内容)'}}</view>
+      <!-- AI回答摘要 -->
+      <view class="si-answer" wx:if="{{item.last_answer}}">{{item.last_answer}}</view>
+      <!-- 底部信息：消息数 + 格式化时间 YYYY-MM-DD HH:mm -->
+      <view class="si-meta">{{item.message_count}} 条消息 · {{item.displayTime || item.created_at}}</view>
+      <!-- 右箭头 -->
+      <view class="si-arrow">></view>
+    </view>
+  </scroll-view>
+
+  <view class="empty-state" wx:else>
+    <view class="empty-icon">📋</view>
+    <view class="empty-text">暂无咨询记录</view>
+  </view>
+</view>

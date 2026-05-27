@@ -1,0 +1,605 @@
+/* ============================================================
+   劳动法AI助手 · 聊天首页样式
+   配色方案：主色 #165DFF(藏蓝) / 背景 #F5F7FA / 文字 #1D2129
+   设计风格：专业 · 沉稳 · 可信  商务法律类
+   ============================================================ */
+
+/* --- 容器 --- */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #F5F7FA;
+}
+
+/* ==================== 顶部模式切换栏 ==================== */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 32rpx;
+  /* 轻微渐变效果，模拟导航栏延伸 */
+  background: linear-gradient(180deg, #165DFF 0%, #3174F0 100%);
+  flex-shrink: 0;
+}
+
+.top-bar-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 1rpx;
+}
+
+/* 模式切换按钮 — 咨询模式（默认） */
+.mode-toggle {
+  padding: 10rpx 24rpx;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  /* 半透明白底，与导航栏融合 */
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+  transition: background 0.25s ease, transform 0.15s ease;
+}
+
+/* 点击反馈 */
+.mode-toggle:active {
+  transform: scale(0.95);
+}
+
+/* 模式切换按钮 — 专业模式（高亮态） */
+.mode-toggle.mode-expert {
+  background: #FFFFFF;
+  color: #165DFF;
+  border-color: transparent;
+  /* 轻微阴影增强层次 */
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+/* ==================== 历史会话提示条 ==================== */
+.session-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 32rpx;
+  background: #FFF7E8;
+  border-bottom: 1rpx solid #FFD591;
+  font-size: 24rpx;
+  color: #AD6800;
+  flex-shrink: 0;
+}
+
+.session-bar-btn {
+  padding: 8rpx 24rpx;
+  background: #FA8C16;
+  color: #FFFFFF;
+  border-radius: 24rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+.session-bar-btn:active {
+  background: #E87A0E;
+}
+
+/* ==================== 消息列表 ==================== */
+.messages {
+  flex: 1;
+  padding: 24rpx 28rpx;
+  overflow-y: auto;
+}
+
+/* ---------- 欢迎区域 ---------- */
+.welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 40rpx 60rpx;
+}
+
+.welcome-icon {
+  font-size: 96rpx;
+  margin-bottom: 28rpx;
+  color: #165DFF;
+  /* 轻微阴影让图标更有立体感 */
+  text-shadow: 0 4rpx 16rpx rgba(22, 93, 255, 0.15);
+  opacity: 0.85;
+}
+
+.welcome-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1D2129;
+  margin-bottom: 16rpx;
+  letter-spacing: 1rpx;
+}
+
+.welcome-desc {
+  font-size: 28rpx;
+  color: #4E5969;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 48rpx;
+  padding: 0 20rpx;
+}
+
+/* 快捷问题区域 */
+.quick-questions {
+  width: 100%;
+}
+
+.qq-label {
+  font-size: 24rpx;
+  color: #86909C;
+  margin-bottom: 20rpx;
+  text-align: center;
+  letter-spacing: 0.5rpx;
+}
+
+.qq-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  justify-content: center;
+  padding: 0 8rpx;
+}
+
+/* 快捷问题按钮 */
+.qq-btn {
+  padding: 18rpx 32rpx;
+  /* 主色调淡色版本背景 */
+  background: #E8F1FF;
+  color: #165DFF;
+  font-size: 26rpx;
+  font-weight: 500;
+  /* 圆角矩形 */
+  border-radius: 16rpx;
+  border: 1rpx solid #BEDAFF;
+  /* 轻微阴影 */
+  box-shadow: 0 2rpx 8rpx rgba(22, 93, 255, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+/* 点击反馈 — 按压缩放 + 阴影加深 */
+.qq-btn:active {
+  transform: scale(0.96);
+  background: #D6E6FF;
+  box-shadow: 0 1rpx 4rpx rgba(22, 93, 255, 0.12);
+}
+
+/* ---------- 消息气泡 ---------- */
+.msg-wrapper {
+  margin-bottom: 24rpx;
+  /* 淡入动画（新消息出现时的微动效） */
+  animation: msgFadeIn 0.35s ease-out;
+}
+
+@keyframes msgFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.msg-bubble {
+  max-width: 82%;
+  padding: 22rpx 28rpx;
+  border-radius: 20rpx;
+  font-size: 28rpx;
+  line-height: 1.7;
+  word-break: break-all;
+}
+
+/* 用户消息气泡 */
+.msg-user {
+  background: #165DFF;
+  color: #FFFFFF;
+  margin-left: auto;
+  border-bottom-right-radius: 8rpx;
+  /* 轻微阴影 */
+  box-shadow: 0 2rpx 8rpx rgba(22, 93, 255, 0.2);
+}
+
+/* AI消息气泡 */
+.msg-ai {
+  background: #FFFFFF;
+  border: 1rpx solid #E5E6EB;
+  border-bottom-left-radius: 8rpx;
+  box-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.04);
+}
+
+/* 加载态气泡 */
+.msg-loading {
+  background: #F2F3F5;
+  color: #86909C;
+  font-style: italic;
+  border-radius: 16rpx;
+}
+
+/* AI回答正文 */
+.answer-text {
+  line-height: 1.8;
+  color: #1D2129;
+}
+
+.p-line {
+  margin-bottom: 10rpx;
+  font-size: 28rpx;
+}
+
+/* 加粗文本 — 使用更深的主色调 */
+.p-bold {
+  font-weight: 700;
+  color: #0E42D2;
+}
+
+.p-spacer {
+  height: 18rpx;
+}
+
+/* ---------- 法律依据来源 ---------- */
+.sources-box {
+  margin-top: 22rpx;
+  padding: 18rpx 22rpx;
+  background: #F0F5FF;
+  border-radius: 12rpx;
+  border-left: 4rpx solid #165DFF;
+}
+
+.src-title {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #165DFF;
+  margin-bottom: 12rpx;
+}
+
+.src-item {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 8rpx 0;
+  font-size: 24rpx;
+  color: #4E5969;
+}
+
+.src-badge {
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+  font-size: 20rpx;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.src-law {
+  background: #E8F1FF;
+  color: #165DFF;
+}
+
+.src-case {
+  background: #FFF7E8;
+  color: #AD6800;
+}
+
+/* ---------- 消息操作按钮 ---------- */
+.msg-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 18rpx;
+}
+
+.msg-actions button {
+  padding: 8rpx 24rpx;
+  font-size: 24rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid #E5E6EB;
+  background: #FFFFFF;
+  color: #4E5969;
+  line-height: 1.6;
+  text-align: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.msg-actions button:active {
+  background: #F2F3F5;
+}
+
+/* 复制按钮 — 主色调边框 */
+.msg-btn-primary {
+  color: #165DFF !important;
+  border-color: #165DFF !important;
+  background: #F0F5FF !important;
+}
+
+.msg-btn-primary:active {
+  background: #D6E6FF !important;
+}
+
+/* 免责声明 */
+.disclaimer {
+  margin-top: 20rpx;
+  padding: 18rpx 22rpx;
+  background: #FFF7E8;
+  border-left: 6rpx solid #FA8C16;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  color: #8C5A00;
+}
+
+/* ---------- 反馈按钮 ---------- */
+.feedback-group {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #E5E6EB;
+}
+
+.feedback-label {
+  font-size: 22rpx;
+  color: #86909C;
+  flex-shrink: 0;
+}
+
+.feedback-btn {
+  padding: 8rpx 20rpx;
+  border-radius: 24rpx;
+  font-size: 22rpx;
+  border: 1rpx solid #E5E6EB;
+  background: #FFFFFF;
+  color: #4E5969;
+  line-height: 1.4;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.feedback-btn:active {
+  background: #F2F3F5;
+}
+
+.feedback-active-helpful {
+  background: #10B981 !important;
+  color: #FFFFFF !important;
+  border-color: #10B981 !important;
+}
+
+.feedback-active-unhelpful {
+  background: #F59E0B !important;
+  color: #FFFFFF !important;
+  border-color: #F59E0B !important;
+}
+
+/* ==================== 底部输入区域（点击触发按钮） ==================== */
+.input-area {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 24rpx;
+  padding-bottom: calc(14rpx + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  border-top: 1rpx solid #E5E6EB;
+  gap: 16rpx;
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+/* 点击触发区 — 模拟输入框外观 */
+.input-trigger {
+  flex: 1;
+  height: 76rpx;
+  padding: 0 28rpx;
+  border: 2rpx solid #E5E6EB;
+  border-radius: 40rpx;
+  background: #F7F8FA;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+/* 点击反馈 */
+.input-trigger:active {
+  border-color: #165DFF;
+  background: #F0F5FF;
+}
+
+/* 已输入文本预览 — 单行省略 */
+.input-trigger-text {
+  font-size: 28rpx;
+  color: #1D2129;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* placeholder 提示 */
+.input-trigger-placeholder {
+  font-size: 28rpx;
+  color: #86909C;
+  white-space: nowrap;
+}
+
+/* 发送按钮（底部栏右侧） */
+.send-btn {
+  width: 120rpx;
+  height: 76rpx;
+  border-radius: 40rpx;
+  background: #165DFF;
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  line-height: 76rpx;
+  flex-shrink: 0;
+  transition: background 0.25s ease, transform 0.15s ease;
+  box-shadow: 0 4rpx 12rpx rgba(22, 93, 255, 0.25);
+}
+
+.send-btn::after {
+  border: none;
+}
+
+/* 发送按钮点击反馈 */
+.send-btn:active {
+  transform: scale(0.95);
+  background: #0E42D2;
+}
+
+/* 发送按钮禁用态 */
+.send-btn[disabled] {
+  background: #C9CDD4;
+  color: #FFFFFF;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ==================== 全屏编辑弹窗 ==================== */
+/*
+  弹窗从底部上滑进入，带 300ms 过渡动画。
+  回车仅用于换行（无 confirm-type），发送只能点击右上角"发送"按钮。
+  取消 / 点击遮罩保留 editorText。
+*/
+
+/* 半透明遮罩层 — 点击可关闭弹窗 */
+.editor-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  pointer-events: none;           /* 默认不拦截事件 */
+}
+.editor-mask-show {
+  background: rgba(0, 0, 0, 0.45);
+  pointer-events: auto;           /* 显示时拦截点击 */
+  transition: background 0.3s ease;
+}
+
+/* 编辑面板 — 从底部滑入 */
+.editor-panel {
+  background: #FFFFFF;
+  border-radius: 20rpx 20rpx 0 0;
+  height: 75vh;                   /* 固定高度，占屏幕约 3/4 */
+  display: flex;
+  flex-direction: column;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.editor-panel-show {
+  transform: translateY(0);
+}
+
+/* 顶部栏：取消 | 编辑问题 | 发送 */
+.editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 28rpx;
+  border-bottom: 1rpx solid #E5E6EB;
+  flex-shrink: 0;
+}
+
+.editor-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1D2129;
+}
+
+.editor-cancel {
+  font-size: 28rpx;
+  color: #86909C;
+  padding: 8rpx 12rpx;
+}
+
+.editor-cancel:active {
+  opacity: 0.6;
+}
+
+/* 发送按钮 — 空内容时灰色，有内容时亮蓝色 */
+.editor-send {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #C9CDD4;
+  padding: 8rpx 12rpx;
+  transition: color 0.2s ease;
+}
+
+.editor-send-active {
+  color: #165DFF;
+}
+
+.editor-send-active:active {
+  color: #0E42D2;
+}
+
+/* 编辑区 textarea — 填满剩余空间，16px 内边距 */
+.editor-textarea {
+  flex: 1;
+  width: 100%;
+  padding: 32rpx;                /* 16px 内边距，文字不贴边 */
+  font-size: 30rpx;
+  line-height: 1.8;
+  color: #1D2129;
+  background: #FFFFFF;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* 保留旧的展开功能样式（向后兼容，当前未使用） */
+
+/* ==================== 连接异常提示 ==================== */
+.conn-bar {
+  padding: 14rpx 24rpx;
+  background: #FFECE8;
+  border-bottom: 1rpx solid #F53F3F;
+  font-size: 22rpx;
+  color: #9E1F1F;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* ==================== 当前对话提示条 ==================== */
+.session-bar-active {
+  background: #E8F1FF;
+  border-bottom: 1rpx solid #165DFF;
+  color: #0E42D2;
+}
+
+.session-bar-btn-new {
+  background: #165DFF;
+  color: #FFFFFF;
+}
+
+/* ==================== 通用空状态（页面级别备用） ==================== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 40rpx;
+  color: #86909C;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+  opacity: 0.4;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #C9CDD4;
+}

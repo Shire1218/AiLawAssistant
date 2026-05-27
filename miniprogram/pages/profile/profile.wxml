@@ -1,0 +1,67 @@
+<!-- 我的 -->
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="profile-card">
+    <view class="avatar">⚖</view>
+    <view class="user-name">{{username || '法律助手用户'}}</view>
+    <view class="user-id">会话: {{sessionIdSlice}}...</view>
+  </view>
+
+  <!-- 统计 -->
+  <view class="stats-grid">
+    <view class="stat-item">
+      <view class="stat-num">{{stats.queries || 0}}</view>
+      <view class="stat-label">累计提问</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-num">{{stats.favorites || 0}}</view>
+      <view class="stat-label">收藏数量</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-num">{{stats.sessions || 0}}</view>
+      <view class="stat-label">会话次数</view>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="menu-section">
+    <view class="menu-title">知识库信息</view>
+    <view class="menu-item">
+      <text>知识库条目</text>
+      <text class="menu-value">{{kbInfo.total || '--'}} 条</text>
+    </view>
+    <view class="menu-item">
+      <text>法条数量</text>
+      <text class="menu-value">{{kbInfo.laws || '--'}} 条</text>
+    </view>
+    <view class="menu-item">
+      <text>案例数量</text>
+      <text class="menu-value">{{kbInfo.cases || '--'}} 份</text>
+    </view>
+    <view class="menu-item">
+      <text>AI 模型</text>
+      <text class="menu-value" style="color:var(--success)">{{llmModel || '未配置'}}</text>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-title">关于</view>
+    <view class="menu-item">
+      <text>系统版本</text>
+      <text class="menu-value">v1.0.0</text>
+    </view>
+    <view class="menu-item" bindtap="clearAll">
+      <text class="menu-label">清除全部数据</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="doLogout">
+      <text class="menu-label" style="color:var(--danger, #ef4444)">退出登录</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <!-- 免责声明 -->
+  <view class="profile-disclaimer">
+    本小程序由AI驱动，回答仅供参考学习，不构成正式法律意见。如有具体法律问题，请咨询专业律师。
+  </view>
+</view>

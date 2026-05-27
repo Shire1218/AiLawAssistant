@@ -1,0 +1,88 @@
+<!-- 我的收藏 -->
+<view class="container">
+  <!-- 标签筛选 -->
+  <view class="filter-bar">
+    <view class="filter-tag {{currentTag === '' ? 'active' : ''}}" data-tag="" bindtap="filterByTag">全部</view>
+    <view class="filter-tag {{currentTag === item ? 'active' : ''}}"
+          wx:for="{{allTags}}" wx:key="*this"
+          data-tag="{{item}}" bindtap="filterByTag">{{item}}</view>
+  </view>
+
+  <!-- 收藏列表 -->
+  <scroll-view class="list" scroll-y wx:if="{{filteredFavs.length > 0}}">
+    <view class="fav-item" wx:for="{{filteredFavs}}" wx:key="origIdx"
+          data-idx="{{index}}" bindtap="viewDetail">
+      <view class="fav-header">
+        <view class="fav-tag">{{item.tag}}</view>
+        <view class="fav-time">{{item.displayDate || item.time}}</view>
+      </view>
+      <view class="fav-query">{{item.query || '(无提问)'}}</view>
+      <view class="fav-snippet">{{item.answerSnippet}}...</view>
+      <view class="fav-arrow">查看详情 ></view>
+    </view>
+  </scroll-view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <view class="empty-icon">⭐</view>
+    <view class="empty-text">暂无收藏记录</view>
+  </view>
+</view>
+
+<!-- ============ 收藏详情弹层（Markdown 排版） ============ -->
+<view class="detail-mask" wx:if="{{showDetail}}" bindtap="closeDetail">
+  <view class="detail-panel" catchtap="noop">
+    <view class="detail-header">
+      <view class="detail-tag">{{detailFav.tag}}</view>
+      <view class="detail-close" bindtap="closeDetail">✕</view>
+    </view>
+
+    <scroll-view class="detail-body" scroll-y>
+      <!-- 提问区域 -->
+      <view class="detail-section">
+        <view class="detail-label">提问</view>
+        <view class="detail-query">{{detailFav.query || '(无提问)'}}</view>
+      </view>
+      <view class="detail-divider"></view>
+
+      <!-- 回答区域 — Markdown 渲染 -->
+      <view class="detail-section">
+        <view class="detail-label">回答</view>
+        <view class="detail-answer-md">
+          <block wx:for="{{detailBlocks}}" wx:key="idx">
+            <!-- 一级标题 -->
+            <view wx:if="{{item.type === 'h1'}}" class="md-h1">{{item.text}}</view>
+            <!-- 二级标题 -->
+            <view wx:elif="{{item.type === 'h2'}}" class="md-h2">{{item.text}}</view>
+            <!-- 段落 -->
+            <view wx:elif="{{item.type === 'p'}}" class="md-p">
+              <text wx:for="{{item.segments}}" wx:key="idx" wx:for-item="seg"
+                    class="{{seg.bold ? 'md-bold' : ''}}">{{seg.text}}</text>
+            </view>
+            <!-- 无序列表 -->
+            <view wx:elif="{{item.type === 'uli'}}" class="md-ul">
+              <text class="md-ul-bullet">•</text>
+              <text wx:for="{{item.segments}}" wx:key="idx" wx:for-item="seg"
+                    class="{{seg.bold ? 'md-bold' : ''}}">{{seg.text}}</text>
+            </view>
+            <!-- 有序列表 -->
+            <view wx:elif="{{item.type === 'oli'}}" class="md-ol">
+              <text wx:for="{{item.segments}}" wx:key="idx" wx:for-item="seg"
+                    class="{{seg.bold ? 'md-bold' : ''}}">{{seg.text}}</text>
+            </view>
+            <!-- 分隔线 -->
+            <view wx:elif="{{item.type === 'hr'}}" class="md-hr"></view>
+            <!-- 段落间距 -->
+            <view wx:elif="{{item.type === 'spacer'}}" class="md-spacer"></view>
+          </block>
+        </view>
+      </view>
+      <view class="detail-date">{{detailFav.displayDate || detailFav.time}}</view>
+    </scroll-view>
+
+    <view class="detail-footer">
+      <button class="detail-btn detail-btn-copy" size="mini" bindtap="copyFromDetail">复制</button>
+      <button class="detail-btn detail-btn-del" size="mini" bindtap="removeFromDetail">删除</button>
+    </view>
+  </view>
+</view>

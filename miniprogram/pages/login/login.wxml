@@ -1,0 +1,56 @@
+<!-- 登录/注册页 -->
+<view class="auth-page">
+  <view class="auth-container">
+    <view class="auth-header">
+      <view class="auth-icon">⚖</view>
+      <view class="auth-title">劳动法 AI 法律助手</view>
+      <view class="auth-desc">基于 RAG 增强检索的智能法律咨询系统</view>
+    </view>
+
+    <view class="auth-tabs">
+      <view class="auth-tab {{authMode === 'login' ? 'auth-tab-active' : ''}}"
+            data-mode="login" bindtap="switchMode">登录</view>
+      <view class="auth-tab {{authMode === 'register' ? 'auth-tab-active' : ''}}"
+            data-mode="register" bindtap="switchMode">注册</view>
+    </view>
+
+    <!-- 登录表单 -->
+    <view class="auth-form" wx:if="{{authMode === 'login'}}">
+      <view class="form-group">
+        <text class="form-label">用户名</text>
+        <input class="form-input" placeholder="请输入用户名" value="{{username}}"
+               bindinput="onUsernameInput" />
+      </view>
+      <view class="form-group">
+        <text class="form-label">密码</text>
+        <input class="form-input" type="password" placeholder="请输入密码" value="{{password}}"
+               bindinput="onPasswordInput" confirm-type="done" bindconfirm="doLogin" />
+      </view>
+      <view class="auth-submit-btn {{logging ? 'auth-submit-disabled' : ''}}"
+            bindtap="doLogin">登 录</view>
+      <view class="auth-error {{errorMsg ? 'auth-error-show' : ''}}">{{errorMsg}}</view>
+    </view>
+
+    <!-- 注册表单 -->
+    <view class="auth-form" wx:if="{{authMode === 'register'}}">
+      <view class="form-group">
+        <text class="form-label">用户名</text>
+        <input class="form-input" placeholder="2-32个字符" value="{{username}}"
+               bindinput="onUsernameInput" />
+      </view>
+      <view class="form-group">
+        <text class="form-label">密码</text>
+        <input class="form-input" type="password" placeholder="6-64个字符" value="{{password}}"
+               bindinput="onPasswordInput" />
+      </view>
+      <view class="form-group">
+        <text class="form-label">确认密码</text>
+        <input class="form-input" type="password" placeholder="请再次输入密码" value="{{password2}}"
+               bindinput="onPassword2Input" confirm-type="done" bindconfirm="doRegister" />
+      </view>
+      <view class="auth-submit-btn {{registering ? 'auth-submit-disabled' : ''}}"
+            bindtap="doRegister">注 册</view>
+      <view class="auth-error {{errorMsg ? 'auth-error-show' : ''}}">{{errorMsg}}</view>
+    </view>
+  </view>
+</view>

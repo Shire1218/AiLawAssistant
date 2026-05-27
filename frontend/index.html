@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>劳动法 AI 法律助手</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 登录/注册页面 -->
+        <div id="auth-page">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <div class="auth-icon">&#x2696;</div>
+                    <h1>劳动法 AI 法律助手</h1>
+                    <p>基于 RAG 增强检索的智能法律咨询系统</p>
+                </div>
+
+                <div class="auth-tabs">
+                    <button type="button" class="auth-tab active" data-auth="login">登录</button>
+                    <button type="button" class="auth-tab" data-auth="register">注册</button>
+                </div>
+
+                <!-- 登录表单 -->
+                <div id="login-form" class="auth-form active">
+                    <div class="form-group">
+                        <label for="login-username">用户名</label>
+                        <input type="text" id="login-username" placeholder="请输入用户名" autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">密码</label>
+                        <input type="password" id="login-password" placeholder="请输入密码" autocomplete="current-password">
+                    </div>
+                    <button type="button" id="login-btn" class="auth-submit-btn">登 录</button>
+                    <div id="login-error" class="auth-error"></div>
+                </div>
+
+                <!-- 注册表单 -->
+                <div id="register-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="register-username">用户名</label>
+                        <input type="text" id="register-username" placeholder="2-32个字符" autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">密码</label>
+                        <input type="password" id="register-password" placeholder="6-64个字符" autocomplete="new-password">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password2">确认密码</label>
+                        <input type="password" id="register-password2" placeholder="请再次输入密码" autocomplete="new-password">
+                    </div>
+                    <button type="button" id="register-btn" class="auth-submit-btn">注 册</button>
+                    <div id="register-error" class="auth-error"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主应用（登录后显示） -->
+        <div id="main-app" style="display:none;">
+            <!-- 顶栏 -->
+            <header class="app-header">
+                <div class="header-content">
+                    <div class="header-left">
+                        <h1>劳动法 AI 法律助手</h1>
+                        <span class="subtitle" id="model-status">RAG 增强检索 · 法律知识库已就绪</span>
+                    </div>
+                    <div class="header-right">
+                        <span id="user-display" class="user-display"></span>
+                        <button type="button" id="logout-btn" class="logout-btn" title="退出登录">退出</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Tab 导航 -->
+            <nav class="tabs">
+                <button type="button" class="tab active" data-tab="chat">智能问答</button>
+                <button type="button" class="tab" data-tab="history">历史记录</button>
+                <button type="button" class="tab" data-tab="favorites">我的收藏</button>
+                <button type="button" class="tab" data-tab="knowledge">知识库管理</button>
+            </nav>
+
+            <!-- ===== 问答页 ===== -->
+            <div id="chat-panel" class="panel active">
+                <div id="chat-messages" class="messages">
+                    <div class="welcome">
+                        <div class="welcome-icon">&#x2696;</div>
+                        <h2>欢迎使用劳动法 AI 助手</h2>
+                        <p>您可以咨询劳动合同、工资报酬、加班工资、工伤保险、经济补偿等劳动法相关问题。</p>
+                        <div class="quick-questions">
+                            <span>试试这些问题：</span>
+                            <button type="button" class="quick-btn" data-q="老板拖欠工资怎么办">拖欠工资怎么办</button>
+                            <button type="button" class="quick-btn" data-q="试用期最长多久">试用期最长多久</button>
+                            <button type="button" class="quick-btn" data-q="被公司无故开除能赔多少钱">无故开除能赔多少</button>
+                            <button type="button" class="quick-btn" data-q="加班费怎么算">加班费怎么算</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="input-area">
+                    <textarea id="user-input" rows="1" placeholder="请输入您的劳动法问题..." aria-label="输入问题"></textarea>
+                    <button type="button" id="send-btn" title="发送">&#x27A4;</button>
+                </div>
+            </div>
+
+            <!-- ===== 历史页 ===== -->
+            <div id="history-panel" class="panel">
+                <div id="history-list">
+                    <div class="empty-state">暂无咨询记录</div>
+                </div>
+            </div>
+
+            <!-- ===== 收藏页 ===== -->
+            <div id="favorites-panel" class="panel">
+                <div class="favorites-header">
+                    <input type="text" id="tag-filter" placeholder="按标签筛选..." aria-label="筛选标签">
+                </div>
+                <div id="favorites-list">
+                    <div class="empty-state">暂无收藏记录</div>
+                </div>
+            </div>
+
+            <!-- ===== 知识库管理页 ===== -->
+            <div id="knowledge-panel" class="panel">
+                <div class="knowledge-header">
+                    <div class="knowledge-stats">
+                        <div class="stat-card">
+                            <div class="stat-number" id="stat-law-count">-</div>
+                            <div class="stat-label">法条</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="stat-case-count">-</div>
+                            <div class="stat-label">案例</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="stat-total-count">-</div>
+                            <div class="stat-label">总计</div>
+                        </div>
+                    </div>
+                    <div class="knowledge-actions">
+                        <input type="text" id="knowledge-search" placeholder="搜索法条或案例（如：拖欠工资、试用期、加班费）..." aria-label="搜索知识库">
+                        <button type="button" id="knowledge-import-btn" class="import-btn">导入数据</button>
+                    </div>
+                </div>
+                <div class="knowledge-tabs">
+                    <button type="button" class="knowledge-tab active" data-ktab="laws">法条列表</button>
+                    <button type="button" class="knowledge-tab" data-ktab="cases">案例列表</button>
+                </div>
+                <div id="knowledge-list">
+                    <div class="empty-state">加载中...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

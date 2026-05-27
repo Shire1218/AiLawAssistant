@@ -1,0 +1,63 @@
+<!-- 知识库管理页 -->
+<view class="container">
+  <!-- 统计卡片 -->
+  <view class="stats-header">
+    <view class="stat-card">
+      <view class="stat-num">{{stats.law_count || 0}}</view>
+      <view class="stat-label">法条</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-num">{{stats.case_count || 0}}</view>
+      <view class="stat-label">案例</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-num">{{stats.total || 0}}</view>
+      <view class="stat-label">总计</view>
+    </view>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索法条或案例（如：拖欠工资、试用期、加班费）" value="{{searchText}}"
+           bindinput="onSearchInput" bindconfirm="onSearch" confirm-type="search" />
+  </view>
+
+  <!-- Tab 切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'laws' ? 'tab-active' : ''}}"
+          data-tab="laws" bindtap="switchTab">法条列表</view>
+    <view class="tab-item {{currentTab === 'cases' ? 'tab-active' : ''}}"
+          data-tab="cases" bindtap="switchTab">案例列表</view>
+  </view>
+
+  <!-- 列表 -->
+  <scroll-view class="list" scroll-y wx:if="{{items.length > 0}}">
+    <!-- 法条列表 -->
+    <view class="item-card" wx:for="{{items}}" wx:key="id" wx:if="{{currentTab === 'laws'}}">
+      <view class="item-header">
+        <view class="item-badge badge-law">法条</view>
+        <view class="item-title">《{{item.law_name}}》{{item.article_num}}</view>
+        <view class="item-delete" data-id="{{item.id}}" data-type="law" bindtap="deleteItem">删除</view>
+      </view>
+      <view class="item-chapter" wx:if="{{item.chapter}}">{{item.chapter}}</view>
+      <view class="item-content">{{item.content}}</view>
+    </view>
+
+    <!-- 案例列表 -->
+    <view class="item-card" wx:for="{{items}}" wx:key="id" wx:if="{{currentTab === 'cases'}}">
+      <view class="item-header">
+        <view class="item-badge badge-case">案例</view>
+        <view class="item-title">{{item.title}}</view>
+        <view class="item-delete" data-id="{{item.id}}" data-type="case" bindtap="deleteItem">删除</view>
+      </view>
+      <view class="item-case-id" wx:if="{{item.case_id}}">{{item.case_id}}</view>
+      <view class="item-focus" wx:if="{{item.focus}}">争议焦点：{{item.focus}}</view>
+      <view class="item-content">{{item.reasoning}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="empty-state" wx:else>
+    <view class="empty-icon">📚</view>
+    <view class="empty-text">暂无数据</view>
+  </view>
+</view>

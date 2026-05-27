@@ -1,0 +1,134 @@
+<!-- 智能问答页 -->
+<view class="container">
+  <!-- 顶部模式切换栏 -->
+  <view class="top-bar">
+    <view class="top-bar-title">劳动法 AI 助手</view>
+    <view class="mode-toggle {{chatMode === 'expert' ? 'mode-expert' : ''}}" bindtap="toggleMode">
+      {{chatMode === 'consult' ? '咨询模式' : '专业模式'}}
+    </view>
+  </view>
+
+  <!-- 历史会话提示条 -->
+  <view class="session-bar" wx:if="{{viewingSession}}">
+    <text>正在查看历史对话</text>
+    <view class="session-bar-btn" bindtap="newSession">开始新对话</view>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view class="messages" scroll-y scroll-into-view="msg-b{{messages.length - 1}}" scroll-with-animation>
+    <!-- 欢迎信息 -->
+    <view class="welcome" wx:if="{{messages.length === 0}}">
+      <view class="welcome-icon">⚖</view>
+      <view class="welcome-title">欢迎使用劳动法 AI 助手</view>
+      <view class="welcome-desc">您可以咨询劳动合同、工资报酬、加班工资、工伤保险、经济补偿等劳动法相关问题。</view>
+      <view class="quick-questions">
+        <view class="qq-label">试试这些问题：</view>
+        <view class="qq-grid">
+          <view class="qq-btn" data-q="老板拖欠工资怎么办" bindtap="quickAsk">拖欠工资怎么办</view>
+          <view class="qq-btn" data-q="试用期最长多久" bindtap="quickAsk">试用期最长多久</view>
+          <view class="qq-btn" data-q="被公司无故开除能赔多少钱" bindtap="quickAsk">无故开除能赔多少</view>
+          <view class="qq-btn" data-q="加班费怎么算" bindtap="quickAsk">加班费怎么算</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 消息列表 -->
+    <block wx:for="{{messages}}" wx:key="index">
+      <view class="msg-wrapper" id="msg-b{{index}}">
+        <view class="msg-bubble msg-user" wx:if="{{item.role === 'user'}}">
+          <text>{{item.content}}</text>
+        </view>
+
+        <view class="msg-bubble msg-ai" wx:elif="{{item.role === 'assistant'}}">
+          <view class="answer-text">
+            <block wx:for="{{item.paragraphs}}" wx:key="pIdx" wx:for-item="p">
+              <text wx:if="{{p.type === 'text'}}" class="p-text">{{p.text}}</text>
+              <text wx:if="{{p.type === 'bold'}}" class="p-bold">{{p.text}}</text>
+              <text wx:if="{{p.type === 'newline'}}">
+</text>
+            </block>
+          </view>
+
+          <view class="sources-box" wx:if="{{item.sources.length > 0}}">
+            <view class="src-title">参考法律依据：</view>
+            <view class="src-item" wx:for="{{item.sources}}" wx:key="idx" wx:for-item="s">
+              <view class="src-badge src-{{s.type}}">{{s.type === 'law' ? '法条' : '案例'}}</view>
+              <text>{{s.source}} {{s.article}}</text>
+            </view>
+          </view>
+
+          <view class="disclaimer" wx:if="{{item.disclaimer}}">{{item.disclaimer}}</view>
+
+          <view class="msg-actions">
+            <button class="msg-btn-primary" size="mini" data-idx="{{index}}" bindtap="copyAnswer">复制</button>
+            <button size="mini" data-idx="{{index}}" bindtap="favoriteAnswer">收藏</button>
+          </view>
+
+          <view class="feedback-group">
+            <text class="feedback-label">这个回答有帮助吗？</text>
+            <view class="feedback-btn {{item.feedback === 'helpful' ? 'feedback-active-helpful' : ''}}"
+                  data-idx="{{index}}" data-type="helpful"
+                  bindtap="submitFeedback">👍 有帮助</view>
+            <view class="feedback-btn {{item.feedback === 'unhelpful' ? 'feedback-active-unhelpful' : ''}}"
+                  data-idx="{{index}}" data-type="unhelpful"
+                  bindtap="submitFeedback">👎 无帮助</view>
+          </view>
+        </view>
+
+        <view class="msg-bubble msg-loading" wx:elif="{{item.role === 'loading'}}">
+          <text>{{item.loadingText || '正在为您查询法律依据...'}}</text>
+        </view>
+      </view>
+    </block>
+
+    <view style="height: 30rpx;"></view>
+  </scroll-view>
+
+  <!--
+    ============ 底部输入区域（点击触发按钮） ============
+    展示 placeholder 或已输入文本的预览，点击任意位置弹出全屏编辑弹窗。
+    右侧发送按钮仅当 inputValue 非空时才启用，用于发送预填内容（如快捷问题）。
+  -->
+  <view class="input-area" bindtap="openEditor">
+    <view class="input-trigger">
+      <text wx:if="{{inputValue}}" class="input-trigger-text">{{inputValue}}</text>
+      <text wx:else class="input-trigger-placeholder">请输入您的劳动法问题...</text>
+    </view>
+    <button class="send-btn" catchtap="sendMainBar" disabled="{{!inputValue || sending}}">
+      <text>发送</text>
+    </button>
+  </view>
+
+  <!--
+    ============ 全屏编辑弹窗 ============
+    从底部滑入，300ms 过渡动画。
+    回车仅换行，发送只能点击右上角"发送"按钮。
+    取消保留编辑内容，下次打开自动恢复。
+  -->
+  <view class="editor-mask {{showEditor ? 'editor-mask-show' : ''}}" wx:if="{{showEditor}}"
+        bindtap="cancelEditor" catchtouchmove="{{true}}">
+    <view class="editor-panel {{showEditor ? 'editor-panel-show' : ''}}"
+          catchtap="stopEditorBubble">
+      <!-- 顶部栏：取消 / 标题 / 发送 -->
+      <view class="editor-header">
+        <view class="editor-cancel" bindtap="cancelEditor">取消</view>
+        <view class="editor-title">编辑问题</view>
+        <view class="editor-send {{editorText ? 'editor-send-active' : ''}}"
+              bindtap="sendFromEditor">发送</view>
+      </view>
+
+      <!-- 编辑区 — 大尺寸多行 textarea，回车仅换行 -->
+      <textarea class="editor-textarea"
+                value="{{editorText}}"
+                placeholder="请输入您的问题，支持多行编辑..."
+                placeholder-style="color:#C9CDD4"
+                bindinput="onEditorInput"
+                auto-height="false"
+                adjust-position="{{true}}"
+                cursor-spacing="16"
+                maxlength="2000"
+                focus="{{editorFocus}}"
+                show-confirm-bar="{{false}}" />
+    </view>
+  </view>
+</view>

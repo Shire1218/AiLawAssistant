@@ -1,0 +1,57 @@
+/* 历史记录页 — 配合新配色 #165DFF */
+.container { height: 100vh; display: flex; flex-direction: column; background: #F5F7FA; }
+.list { flex: 1; padding: 0; }
+
+/* 历史记录卡片 */
+.session-item {
+  display: flex;
+  flex-direction: column;
+  padding: 28rpx 32rpx;
+  background: #FFFFFF;
+  border-bottom: 1rpx solid #E5E6EB;
+  position: relative;
+  /* 点击按压反馈 — 背景变灰 */
+  transition: background 0.15s ease;
+}
+.session-item:active {
+  background: #F2F3F5;
+}
+
+/* 提问摘要 — 加粗，限制单行溢出 */
+.si-query {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1D2129;
+  margin-bottom: 10rpx;
+  padding-right: 50rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* AI回答摘要 — 单行省略 */
+.si-answer {
+  font-size: 24rpx;
+  color: #4E5969;
+  margin-bottom: 10rpx;
+  padding-right: 40rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 元信息：消息数 + 格式化时间 */
+.si-meta {
+  font-size: 22rpx;
+  color: #86909C;
+}
+
+/* 右箭头 — 指示可点击查看 */
+.si-arrow {
+  position: absolute;
+  right: 32rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 32rpx;
+  color: #C9CDD4;
+}
